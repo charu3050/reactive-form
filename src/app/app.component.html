@@ -1,0 +1,49 @@
+<h1>App Component!</h1>
+<h2>Fork this before doing any work</h2>
+
+<form [formGroup]="reactiveForm" (ngSubmit)="onSubmit()">
+  <label>Name</label>
+  <input type="text" formControlName="name" />
+  <small
+    *ngIf="reactiveForm.get('name')?.touched && reactiveForm.get('name')?.errors?.['required']"
+    >Name is required</small
+  >
+
+  <label>Email</label>
+  <input type="email" formControlName="email" />
+  <small
+    *ngIf="reactiveForm.get('email')?.touched && reactiveForm.get('email')?.errors?.['required']"
+    >Email is required</small
+  >
+  <small
+    *ngIf="reactiveForm.get('email')?.touched && reactiveForm.get('email')?.errors?.['email']"
+    >Invalid Email format</small
+  >
+
+  <label>Date of Birth</label>
+  <input type="date" formControlName="dob" />
+  <small
+    *ngIf="reactiveForm.get('dob')?.touched && reactiveForm.get('dob')?.errors?.['required']"
+    >This is required</small
+  >
+  <small
+    *ngIf="reactiveForm.get('dob')?.touched && reactiveForm.get('dob')?.errors?.['futureDate']"
+    >Date Cannot be in future</small
+  >
+
+  <div formArrayName="skills">
+    <label> Skills: </label>
+
+    <div *ngFor="let skill of skills.controls; let i = index">
+      <input [formControlName]="i" type="text" />
+      <button type="button" (click)="onRemoveSkill(i)">Remove Skill</button>
+      <small *ngIf="skill.touched && skill?.errors?.['required']"
+        >Skill is required</small
+      >
+    </div>
+    <button type="button" (click)="onAddSkill()">Add Skill</button>
+  </div>
+
+  <br />
+  <button type="submit">Submit</button>
+</form>
